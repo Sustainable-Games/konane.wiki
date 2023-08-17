@@ -69,4 +69,26 @@ The first player to be unable to move is make (dead) and loses. The player who s
 
 A web search will return almost as many versions of the rules as there are sizes of Konane boards, but the rules I've included here seem to be the most common format.
 
+## 16 August 2023 - Program design: board state
+
+To keep track of the current state of the board, both for game logic to determine legal moves and for rendering the game board on the webpage, I want to use a simple representation that is also space efficient. While it is true that arrays are a very inefficient data structure in JavaScript (something I may want to revisit later), from a static code size perspective (which is what is being measured for the js13kGames competition), a non-sparse 2D array is pretty code efficient. The approach I decided on is to represent each hole on the board with a 2D array of the board size (6x6 to start with, with larger user-selectable boards added after I get the logic and rendering code working). Empty spaces are represented with a null value, the presence of a black stone with a 0, and the presence of a white stone with a 1. I chose 0 and 1 to represent the two colors of playing pieces since I think it will simplify keeping track of player turns and black starts first.
+
+Using this design, the initial board state will look something like this:
+
+0 1 0 1 0 1  
+1 0 1 0 1 0  
+0 1 0 1 0 1  
+1 0 1 0 1 0  
+0 1 0 1 0 1  
+1 0 1 0 1 0
+
+One possible opening position would look like this:
+
+0 1 0 1 0 1  
+1 0 1 0 1 0  
+0 1 &ensp; &ensp; 0 1  
+1 0 1 0 1 0  
+0 1 0 1 0 1  
+1 0 1 0 1 0
+
 
