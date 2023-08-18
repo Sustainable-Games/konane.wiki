@@ -91,4 +91,24 @@ One possible opening position would look like this:
 0 1 0 1 0 1  
 1 0 1 0 1 0
 
+## 17 August 2023 - Program design: Game loop
+
+The game loop should be pretty simple for this game. Here's some pseudocode for my initial game concept.
+
+&emsp;get board size (will be 6x6 for v1)  
+&emsp;player chooses color (will be two-player game for v1 - AI will be added later)  
+&emsp;set active player as black  
+&emsp;while game not over:  
+&emsp;&emsp;check for available moves for active player  
+&emsp;&emsp;if no moves:  
+&emsp;&emsp;&emsp;set game over to true  
+&emsp;&emsp;&emsp;set inactive player to winner  
+&emsp;&emsp;else:  
+&emsp;&emsp;&emsp;get move from active player  
+&emsp;&emsp;&emsp;check legality of move(s)  
+&emsp;&emsp;&emsp;update board state  
+&emsp;&emsp;&emsp;set other player to active player  
+&emsp;prompt player to replay
+
+
 
