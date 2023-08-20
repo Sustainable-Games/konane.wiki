@@ -91,7 +91,7 @@ One possible opening position would look like this:
 0 1 0 1 0 1  
 1 0 1 0 1 0
 
-## 17 August 2023 - Program design: Game loop
+## 17 August 2023 - Program design: game loop
 
 The game loop should be pretty simple for this game. Here's some pseudocode for my initial game concept.
 
@@ -110,5 +110,18 @@ The game loop should be pretty simple for this game. Here's some pseudocode for 
 &emsp;&emsp;&emsp;set other player to active player  
 &emsp;prompt player to replay
 
+## 19 August 2023 - Implementation: file size tests
+
+In the [GitHub Tips and Tricks article](https://github.blog/2018-08-09-create-a-13kb-javascript-game-in-30-days-with-js13kgames/) linked from the js13kGames website, one of the suggestions is to keep all your code in a single file (inline styles and scripts) and then minify before submitting your entry. I'm the kind of developer who really likes to organize their code and keep the elements of the program separate, i.e., putting JavaScript into a _scripts_ directory, putting style sheets in a _styles_ directory, and putting images and subpages in their own directories. It makes it easier to work with the code as your code base gets larger. (And I really don't like inline styles and scripts, unless they're absolutely necessary, or there is only one line in an otherwise pure HTML website.)
+
+So, I was curious how much of a difference there would be in the size of the projects between a flat file, separate files, and separate files in their own directories. I decided to do a test using the MDN [2D breakout game using pure JavaScript](https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_Breakout_game_pure_JavaScript) tutorial - a tutorial that just so happens to have been created by Andrzej Mazur ([end3r on GitHub](https://github.com/end3r/)), the creator of the js13kGames.
+
+The final project file (lesson10.html) is a complete implementation of the Breakout game described in the tutorial. All of the CSS and JavaScript code is inline. I put the file in its own directory; tested the code to make sure it worked with the single, standalone file; and measured the size of the file and the space occupied by the directory containing the file on a Windows 11 machine. The file was 5.36 KB and the directory containing the HTML file occupied 8 KB on disk. (This latter number isn't as important since you would only submit the HTML file for the competition, but it does provide a good way to compare to a directory with multiple subdirectories.)
+
+Next, I cut and pasted the CSS and JavaScript code into separate style and script files in one directory. The HTML file was 323 bytes, the CSS was 127 bytes, and the JavaScript (the majority of the code) was 4.4 KB. The directory still occupied 8 KB on disk. If you're doing the math in your head, you may notice that this means the separate files totaled to 4.8 KB - less than the single HTML file. (I'll be honest, I'm not sure why that's the case.)
+
+Finally, I put the style and script files in their own directories. This made the HTML file slightly larger at 338 bytes, because the directory names had to be included in the links to the new directories. The other two files remained the same size, since they were exactly the same files used for the separate files example. The big impact from the addition of the directories was that the space on disk was now 12 KB, so the addition of the two directories apparently crossed over a memory allocation boundary in Windows and added another 4 KB block of memory to the project. The allocation would probably be different on Linux or Mac OS, but it is obvious that separate directories add more overhead.
+
+I'll admit that I was surprised that separate files in a single directory appear to require less storage space than a single file. I would anticipate some slight variances because of differences in the style and script tags, but not as large as I saw in the test. Perhaps this is more Windows weirdness. However, this did make me feel comfortable with using separate files in a single directory since there is definitely no difference in size and perhaps the payload is actually smaller. We'll see if I regret this decision when it comes time to minify the code.
 
 
