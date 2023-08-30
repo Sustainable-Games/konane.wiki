@@ -124,4 +124,18 @@ Finally, I put the style and script files in their own directories. This made th
 
 I'll admit that I was surprised that separate files in a single directory appear to require less storage space than a single file. I would anticipate some slight variances because of differences in the style and script tags, but not as large as I saw in the test. Perhaps this is more Windows weirdness. However, this did make me feel comfortable with using separate files in a single directory since there is definitely no difference in size and perhaps the payload is actually smaller. We'll see if I regret this decision when it comes time to minify the code.
 
+## 29 August 2023 - Implementation: Rendering Konane boards
+
+As mentioned earlier in the history of Konane, the board sizes and board shapes were not standardized. A few common patterns emerged: square boards often (but definitely not always) had even numbers of rows and columns, while rectangular boards often had an even number for one direction and a prime number for the other. Frequently, the prime number was the long side of the rectangle (but again, not always).
+
+To make rendering easier on the canvas, I've decided to use a square canvas size to render four possible square boards, These are the most common board sizes for modern Konane boards. The boards are 6x6, 8x8, 10x10, and 12x12. The advantage to limiting the size and shape of the board is that the size of the canvas can be fixed and the hole sizes adjusted to fit.
+
+The holes are rendered in a square with padding around the hole. The formulas for calculating the dimensions of the holes are:
+```
+x = canvas.width / numHoles;
+y = canvas.height / numHoles;
+p = x * 0.1;
+d = x * 0.8;
+```
+where _x_ is the width of the square containing a hole, _y_ is the height of the square containing a hole, _p_ is the padding size around the hole, and _d_ is the diameter of the hole. To make the board look more centered, it might be desirable to expand the height and width of the canvas by _p_ after the calculations have been completed.
 
